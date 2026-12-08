@@ -2,2071 +2,830 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tharindu Ekanayaka — AI/ML Engineer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Tharindu Ekanayaka | BSc (Hons) in Information Technology Specialising in Artificial Intelligence</title>
+  <meta name="description" content="Tharindu Dhananjaya Ekanayaka — AI/ML Engineer building Computer Vision (CNNs), BERT NLP, Agentic RAG pipelines, and full-stack multi-agent LLM applications." />
+  <meta name="theme-color" content="#0a0606" />
 
-  <!-- Google Fonts: Syne (display) + DM Sans (body) -->
+  <!-- Open Graph -->
+  <meta property="og:title" content="Tharindu Ekanayaka | AI/ML Engineer" />
+  <meta property="og:description" content="AI/ML Engineer specialising in Machine Learning, Deep Learning, Computer Vision, NLP, and Multi-Agent LLM Systems." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Anton + Mrs Saint Delafield + DM Sans + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" />
 
-  <!-- Tabler Icons CDN -->
+  <!-- Tabler Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.11.0/dist/tabler-icons.min.css" />
 
-  <style>
-    /* ============================================================
-       CSS CUSTOM PROPERTIES — THEME TOKENS
-       ============================================================ */
-    :root {
-      --font-display: 'Syne', sans-serif;
-      --font-body:    'DM Sans', sans-serif;
-
-      /* Shared */
-      --accent:       #00e5a0;
-      --accent-dim:   #00b87c;
-      --accent-glow:  rgba(0, 229, 160, 0.18);
-      --radius-card:  16px;
-      --radius-pill:  999px;
-      --transition:   0.35s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* DARK THEME (default) */
-    [data-theme="dark"] {
-      --bg:           #0a0d12;
-      --bg-surface:   #111620;
-      --bg-elevated:  #181e2b;
-      --border:       rgba(255,255,255,0.08);
-      --text-primary: #e8edf5;
-      --text-muted:   #6e7a90;
-      --text-faint:   #3a4355;
-      --nav-bg:       rgba(10,13,18,0.85);
-    }
-
-    /* LIGHT THEME */
-    [data-theme="light"] {
-      --bg:           #f4f6fb;
-      --bg-surface:   #ffffff;
-      --bg-elevated:  #eef0f7;
-      --border:       rgba(0,0,0,0.08);
-      --text-primary: #0d1117;
-      --text-muted:   #5a6478;
-      --text-faint:   #c2c8d4;
-      --nav-bg:       rgba(244,246,251,0.88);
-    }
-
-    /* ============================================================
-       RESET & BASE
-       ============================================================ */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; font-size: 16px; }
-
-    body {
-      font-family: var(--font-body);
-      background: var(--bg);
-      color: var(--text-primary);
-      line-height: 1.7;
-      transition: background var(--transition), color var(--transition);
-      overflow-x: hidden;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
-    ul { list-style: none; }
-
-    ::selection {
-      background: var(--accent);
-      color: #000;
-    }
-
-    /* Scrollbar */
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--accent-dim); border-radius: 3px; }
-
-    /* ============================================================
-       UTILITY CLASSES
-       ============================================================ */
-    .container {
-      width: min(1160px, 92vw);
-      margin-inline: auto;
-    }
-
-    .accent { color: var(--accent); }
-
-    .tag {
-      display: inline-block;
-      padding: 3px 11px;
-      border-radius: var(--radius-pill);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      background: var(--accent-glow);
-      color: var(--accent);
-      border: 1px solid rgba(0,229,160,0.25);
-    }
-
-    .section {
-      padding: 110px 0;
-    }
-
-    .section-label {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-family: var(--font-display);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 14px;
-    }
-    .section-label::after {
-      content: '';
-      flex: 1;
-      max-width: 60px;
-      height: 1px;
-      background: var(--accent);
-      opacity: 0.4;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      margin-bottom: 60px;
-      color: var(--text-primary);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 26px;
-      border-radius: var(--radius-pill);
-      font-family: var(--font-display);
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all var(--transition);
-      border: none;
-      white-space: nowrap;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #000;
-    }
-    .btn-primary:hover {
-      background: var(--accent-dim);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(0,229,160,0.35);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text-primary);
-      border: 1.5px solid var(--border);
-    }
-    .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    /* ============================================================
-       SCROLL REVEAL ANIMATION
-       ============================================================ */
-    .reveal {
-      opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .reveal-left {
-      opacity: 0;
-      transform: translateX(-32px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .reveal-left.visible {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    /* ============================================================
-       NOISE TEXTURE OVERLAY
-       ============================================================ */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 999;
-      opacity: 0.4;
-    }
-
-    /* ============================================================
-       NAVBAR
-       ============================================================ */
-    #navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      background: var(--nav-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
-      transition: background var(--transition);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-    }
-
-    .nav-logo {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-    }
-    .nav-logo span { color: var(--accent); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .nav-links a {
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      transition: all 0.2s;
-    }
-    .nav-links a:hover, .nav-links a.active {
-      color: var(--accent);
-      background: var(--accent-glow);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* Theme toggle */
-    #theme-toggle {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1.5px solid var(--border);
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      transition: all 0.2s;
-    }
-    #theme-toggle:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Hamburger */
-    #hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      padding: 8px;
-    }
-    #hamburger span {
-      display: block;
-      width: 24px;
-      height: 2px;
-      background: var(--text-primary);
-      border-radius: 2px;
-      transition: all 0.3s;
-    }
-    #hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    #hamburger.open span:nth-child(2) { opacity: 0; }
-    #hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* Mobile nav overlay */
-    #mobile-nav {
-      display: none;
-      position: fixed;
-      inset: 68px 0 0 0;
-      background: var(--bg-surface);
-      z-index: 99;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 28px;
-      padding: 40px;
-    }
-    #mobile-nav.open { display: flex; }
-    #mobile-nav a {
-      font-family: var(--font-display);
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      transition: color 0.2s;
-    }
-    #mobile-nav a:hover { color: var(--accent); }
-
-    @media (max-width: 860px) {
-      .nav-links { display: none; }
-      #hamburger { display: flex; }
-      .nav-actions .btn { display: none; }
-    }
-
-    /* ============================================================
-       HERO SECTION
-       ============================================================ */
-    #home {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding-top: 68px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Background orbs */
-    #home::before {
-      content: '';
-      position: absolute;
-      width: 700px; height: 700px;
-      background: radial-gradient(circle, rgba(0,229,160,0.10) 0%, transparent 70%);
-      top: -200px; right: -200px;
-      border-radius: 50%;
-      animation: pulse 8s ease-in-out infinite alternate;
-    }
-    #home::after {
-      content: '';
-      position: absolute;
-      width: 500px; height: 500px;
-      background: radial-gradient(circle, rgba(0,100,255,0.07) 0%, transparent 70%);
-      bottom: -150px; left: -100px;
-      border-radius: 50%;
-      animation: pulse 10s ease-in-out infinite alternate-reverse;
-    }
-
-    @keyframes pulse {
-      from { transform: scale(1) translate(0,0); }
-      to   { transform: scale(1.08) translate(20px, -20px); }
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 420px;
-      gap: 60px;
-      align-items: center;
-      width: 100%;
-      padding-left: 40px;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 6px 16px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 28px;
-    }
-    .hero-badge .dot {
-      width: 7px; height: 7px;
-      background: var(--accent);
-      border-radius: 50%;
-      animation: blink 1.6s ease-in-out infinite;
-    }
-    @keyframes blink {
-      0%,100% { opacity: 1; }
-      50% { opacity: 0.3; }
-    }
-
-    .hero-name {
-      font-family: var(--font-display);
-      font-size: clamp(2.8rem, 6vw, 5.2rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      margin-bottom: 20px;
-    }
-
-    /* Typing animation container */
-    .hero-role {
-      font-family: var(--font-display);
-      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 28px;
-      min-height: 2.2rem;
-    }
-    #typed-text { color: var(--accent); }
-    #typed-cursor {
-      display: inline-block;
-      width: 2px; height: 1.2em;
-      background: var(--accent);
-      vertical-align: middle;
-      margin-left: 3px;
-      animation: blink 0.8s step-end infinite;
-    }
-
-    .hero-desc {
-      color: var(--text-muted);
-      font-size: 1rem;
-      line-height: 1.8;
-      max-width: 520px;
-      margin-bottom: 40px;
-    }
-
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 56px;
-    }
-
-    .hero-stats {
-      display: flex;
-      gap: 40px;
-    }
-    .hero-stat-num {
-      font-family: var(--font-display);
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      line-height: 1;
-    }
-    .hero-stat-num span { color: var(--accent); }
-    .hero-stat-label {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    /* Profile card */
-    .hero-card {
-      position: relative;
-      z-index: 1;
-    }
-    .profile-img-wrap {
-      position: relative;
-      border-radius: 24px;
-      overflow: hidden;
-      aspect-ratio: 4/5;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-    }
-    .profile-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      filter: grayscale(8%);
-      transition: filter 0.4s;
-    }
-    .profile-img-wrap:hover img { filter: grayscale(0%); }
-
-    /* Floating accent badge */
-    .profile-badge {
-      position: absolute;
-      bottom: -18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 10px 22px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      white-space: nowrap;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-    }
-    .profile-badge i { color: var(--accent); font-size: 1.1rem; }
-    .profile-badge-text { font-size: 0.82rem; color: var(--text-muted); }
-    .profile-badge-text strong { display: block; font-size: 0.9rem; color: var(--text-primary); font-family: var(--font-display); }
-
-    /* Decorative ring */
-    .profile-ring {
-      position: absolute;
-      inset: -14px;
-      border: 2px dashed var(--accent);
-      border-radius: 32px;
-      opacity: 0.2;
-      animation: spin-slow 20s linear infinite;
-    }
-    @keyframes spin-slow { to { transform: rotate(360deg); } }
-
-    @media (max-width: 860px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-card { display: none; }
-      .hero-grid { padding-left: 0; }
-    }
-
-    /* ============================================================
-       ABOUT SECTION
-       ============================================================ */
-    #about {
-      background: var(--bg-surface);
-    }
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: start;
-    }
-    .about-img {
-      position: relative;
-    }
-    .about-img-inner {
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      aspect-ratio: 3/4;
-      background: var(--bg-elevated);
-    }
-    .about-img-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-    }
-    .about-accent-box {
-      position: absolute;
-      bottom: -20px;
-      right: -20px;
-      background: var(--accent);
-      color: #000;
-      padding: 22px 26px;
-      border-radius: 16px;
-      font-family: var(--font-display);
-    }
-    .about-accent-box .num {
-      font-size: 2.4rem;
-      font-weight: 800;
-      line-height: 1;
-    }
-    .about-accent-box .lbl { font-size: 0.78rem; font-weight: 600; opacity: 0.8; }
-
-    .about-text p {
-      color: var(--text-muted);
-      margin-bottom: 20px;
-      line-height: 1.85;
-    }
-    .about-details {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 32px;
-    }
-    .about-detail-item {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .about-detail-item .label {
-      font-size: 0.73rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-faint);
-      font-weight: 600;
-    }
-    .about-detail-item .value {
-      font-size: 0.92rem;
-      color: var(--text-primary);
-      font-weight: 500;
-    }
-    .about-detail-item .value a { color: var(--accent); }
-
-    @media (max-width: 768px) {
-      .about-grid { grid-template-columns: 1fr; gap: 48px; }
-      .about-img { display: none; }
-    }
-
-    /* ============================================================
-       EXPERIENCE SECTION
-       ============================================================ */
-    .timeline {
-      position: relative;
-      padding-left: 32px;
-    }
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 8px; bottom: 8px;
-      width: 1px;
-      background: linear-gradient(to bottom, var(--accent), transparent);
-    }
-    .timeline-item {
-      position: relative;
-      margin-bottom: 52px;
-    }
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: -38px; top: 6px;
-      width: 12px; height: 12px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px var(--accent-glow);
-    }
-    .timeline-date {
-      font-size: 0.78rem;
-      color: var(--accent);
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .timeline-title {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .timeline-company {
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      margin-bottom: 12px;
-    }
-    .timeline-desc {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      line-height: 1.8;
-    }
-
-    /* ============================================================
-       EDUCATION SECTION
-       ============================================================ */
-    #education { background: var(--bg-surface); }
-
-    .edu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 24px;
-    }
-
-    .edu-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      padding: 32px;
-      transition: transform var(--transition), border-color var(--transition);
-      position: relative;
-      overflow: hidden;
-    }
-    .edu-card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, var(--accent-glow), transparent 60%);
-      opacity: 0;
-      transition: opacity var(--transition);
-    }
-    .edu-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--accent);
-    }
-    .edu-card:hover::after { opacity: 1; }
-
-    .edu-icon {
-      width: 48px; height: 48px;
-      background: var(--accent-glow);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      color: var(--accent);
-      margin-bottom: 20px;
-    }
-    .edu-degree {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .edu-school {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      margin-bottom: 14px;
-    }
-    .edu-year {
-      font-size: 0.78rem;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* ============================================================
-       SKILLS SECTION
-       ============================================================ */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 24px;
-    }
-
-    .skill-category {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      padding: 30px;
-      transition: border-color var(--transition);
-    }
-    .skill-category:hover { border-color: var(--accent); }
-
-    .skill-cat-title {
-      font-family: var(--font-display);
-      font-size: 0.88rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      margin-bottom: 22px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .skill-cat-title i { font-size: 1.1rem; }
-
-    .skill-item {
-      margin-bottom: 16px;
-    }
-    .skill-item:last-child { margin-bottom: 0; }
-
-    .skill-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      color: var(--text-primary);
-      margin-bottom: 7px;
-    }
-    .skill-header span:last-child { color: var(--text-muted); font-size: 0.78rem; }
-
-    .skill-bar {
-      height: 5px;
-      background: var(--border);
-      border-radius: 3px;
-      overflow: hidden;
-    }
-    .skill-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent-dim), var(--accent));
-      border-radius: 3px;
-      width: 0%;
-      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* Tech tag cloud */
-    .tag-cloud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    /* ============================================================
-       PROJECTS SECTION
-       ============================================================ */
-    #projects { background: var(--bg-surface); }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 28px;
-    }
-
-    .project-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      overflow: hidden;
-      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
-      display: flex;
-      flex-direction: column;
-    }
-    .project-card:hover {
-      transform: translateY(-8px);
-      border-color: var(--accent);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
-    }
-
-    .project-img {
-      height: 200px;
-      overflow: hidden;
-      position: relative;
-      background: var(--bg-surface);
-    }
-    .project-img img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-    .project-card:hover .project-img img { transform: scale(1.07); }
-
-    /* Placeholder gradient if image missing */
-    .project-img-placeholder {
-      width: 100%; height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      color: var(--accent);
-      opacity: 0.4;
-    }
-
-    .project-body {
-      padding: 28px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-    .project-title {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .project-desc {
-      color: var(--text-muted);
-      font-size: 0.875rem;
-      line-height: 1.8;
-      flex: 1;
-      margin-bottom: 20px;
-    }
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 20px;
-    }
-    .project-links {
-      display: flex;
-      gap: 10px;
-    }
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 16px;
-      border-radius: var(--radius-pill);
-      font-size: 0.8rem;
-      font-weight: 600;
-      font-family: var(--font-display);
-      border: 1.5px solid var(--border);
-      color: var(--text-muted);
-      transition: all 0.2s;
-    }
-    .project-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .project-link.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #000;
-    }
-    .project-link.primary:hover {
-      background: var(--accent-dim);
-      border-color: var(--accent-dim);
-      color: #000;
-    }
-
-    /* ============================================================
-       CERTIFICATIONS SECTION
-       ============================================================ */
-    .cert-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 18px;
-    }
-    .cert-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      padding: 20px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      transition: border-color var(--transition), transform var(--transition);
-    }
-    .cert-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-3px);
-    }
-    .cert-icon {
-      width: 40px; height: 40px;
-      background: var(--accent-glow);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent);
-      font-size: 1.1rem;
-      flex-shrink: 0;
-    }
-    .cert-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
-    .cert-org { font-size: 0.78rem; color: var(--text-muted); }
-    .cert-date { font-size: 0.75rem; color: var(--accent); font-weight: 600; margin-top: 4px; }
-
-    /* ============================================================
-       CONTACT SECTION
-       ============================================================ */
-    #contact { background: var(--bg-surface); }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 60px;
-      align-items: start;
-    }
-
-    .contact-info-title {
-      font-family: var(--font-display);
-      font-size: 1.8rem;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 16px;
-    }
-    .contact-info-desc {
-      color: var(--text-muted);
-      margin-bottom: 36px;
-      line-height: 1.8;
-    }
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-    .contact-item-icon {
-      width: 44px; height: 44px;
-      background: var(--accent-glow);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent);
-      font-size: 1.1rem;
-      flex-shrink: 0;
-    }
-    .contact-item-label { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-faint); }
-    .contact-item-value { font-size: 0.92rem; color: var(--text-primary); font-weight: 500; }
-    .contact-item-value a { color: var(--accent); }
-
-    .socials {
-      display: flex;
-      gap: 12px;
-      margin-top: 36px;
-    }
-    .social-btn {
-      width: 44px; height: 44px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-size: 1.1rem;
-      transition: all 0.2s;
-    }
-    .social-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-glow);
-      transform: translateY(-3px);
-    }
-
-    /* Contact form */
-    .contact-form {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      padding: 40px;
-    }
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .form-group {
-      margin-bottom: 20px;
-    }
-    .form-group label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-    .form-group input,
-    .form-group textarea {
-      width: 100%;
-      padding: 13px 16px;
-      background: var(--bg-surface);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      color: var(--text-primary);
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      outline: none;
-      transition: border-color 0.2s;
-      resize: vertical;
-    }
-    .form-group input:focus,
-    .form-group textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
-    }
-    .form-group textarea { min-height: 130px; }
-    #form-message {
-      font-size: 0.85rem;
-      text-align: center;
-      margin-top: 14px;
-      min-height: 20px;
-      color: var(--accent);
-    }
-
-    @media (max-width: 768px) {
-      .contact-grid { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
-    }
-
-    /* ============================================================
-       FOOTER
-       ============================================================ */
-    footer {
-      padding: 40px 0;
-      border-top: 1px solid var(--border);
-      background: var(--bg);
-    }
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    .footer-logo {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      font-weight: 800;
-    }
-    .footer-logo span { color: var(--accent); }
-    .footer-copy {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-    .footer-socials {
-      display: flex;
-      gap: 10px;
-    }
-    .footer-socials a {
-      width: 36px; height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-size: 1rem;
-      transition: all 0.2s;
-    }
-    .footer-socials a:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* ============================================================
-       SCROLL TO TOP BUTTON
-       ============================================================ */
-    #scroll-top {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      width: 46px; height: 46px;
-      background: var(--accent);
-      color: #000;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 1.1rem;
-      box-shadow: 0 4px 20px rgba(0,229,160,0.35);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.3s;
-      z-index: 90;
-      border: none;
-    }
-    #scroll-top.visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    #scroll-top:hover {
-      background: var(--accent-dim);
-      transform: translateY(-3px);
-    }
-
-    /* ============================================================
-       SECTION DIVIDER
-       ============================================================ */
-    .divider {
-      width: 60px;
-      height: 3px;
-      background: var(--accent);
-      border-radius: 2px;
-      margin-bottom: 20px;
-    }
-
-    /* Responsive adjustments */
-    @media (max-width: 600px) {
-      .section { padding: 80px 0; }
-      .hero-stats { gap: 24px; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Immediate theme hydration to avoid flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('tharindu-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
+  <!-- Top scroll progress indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- ============================================================
-       NAVBAR
-       ============================================================ -->
-  <nav id="navbar">
-    <div class="container nav-inner">
-      <!-- EDIT: Update initials/logo text below -->
-      <a href="#home" class="nav-logo">T<span>.</span>Ekanayaka</a>
-
-      <ul class="nav-links">
-        <li><a href="#home" class="active">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <!-- EDIT: Update CV download link -->
-        <a href="cv/my-cv.pdf" download class="btn btn-primary" style="font-size:0.82rem;padding:9px 20px;">
-          <i class="ti ti-download"></i> Download CV
-        </a>
-        <button id="theme-toggle" aria-label="Toggle theme">
-          <i class="ti ti-moon" id="theme-icon"></i>
-        </button>
-        <div id="hamburger" role="button" aria-label="Open menu" tabindex="0">
-          <span></span><span></span><span></span>
-        </div>
+  <!-- Fast, skippable editorial boot intro -->
+  <div class="intro-overlay" id="introOverlay" role="dialog" aria-label="Portfolio Introduction">
+    <button class="intro-skip" id="skipIntroBtn" type="button">Skip Intro &rarr;</button>
+    <div class="intro-stage">
+      <p class="intro-kicker">AI/ML ENGINEER &middot; COLOMBO, SRI LANKA</p>
+      <div class="intro-wordmark">THARINDU <span>EKANAYAKA</span></div>
+      <p class="intro-sub">Machine Learning &middot; Multi-Agent Systems &middot; Agentic RAG &middot; Full-Stack AI</p>
+      <div class="intro-progress-bar" aria-hidden="true">
+        <div class="intro-progress-fill"></div>
       </div>
     </div>
-  </nav>
-
-  <!-- Mobile Nav -->
-  <div id="mobile-nav">
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#education">Education</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-    <a href="cv/my-cv.pdf" download class="btn btn-primary" style="margin-top:10px;">
-      <i class="ti ti-download"></i> Download CV
-    </a>
   </div>
 
-  <!-- ============================================================
-       HERO SECTION
-       ============================================================ -->
-  <section id="home">
-    <div class="container hero-grid">
-      <!-- Left: Text -->
-      <div class="hero-text">
-        <div class="hero-badge">
-          <span class="dot"></span>
-          <!-- EDIT: Update availability status -->
-          Available for opportunities
-        </div>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="shell nav-inner">
+      <a href="#top" class="brand" aria-label="Tharindu Ekanayaka Home">
+        <span class="brand-name">Tharindu Ekanayaka</span>
+        <span class="brand-role">AI/ML Engineer &amp; GenAI Developer</span>
+      </a>
 
-        <!-- EDIT: Update your name -->
-        <h1 class="hero-name">Tharindu<br><span class="accent">Ekanayaka</span></h1>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#certifications" class="nav-link">Certifications</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="https://github.com/tharindudhananjayaekanayaka-hub" target="_blank" rel="noopener noreferrer" class="nav-link">
+          GitHub <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
+        </a>
+      </nav>
 
-        <div class="hero-role">
-          <!-- EDIT: Update typed roles array in JS below -->
-          <span id="typed-text"></span><span id="typed-cursor"></span>
-        </div>
-
-        <!-- EDIT: Update your tagline/intro -->
-        <p class="hero-desc">
-          AI/ML-focused Software Engineer passionate about building intelligent systems
-          that solve real-world problems — from multi-agent AI orchestration to
-          end-to-end machine learning pipelines.
-        </p>
-
-        <div class="hero-cta">
-          <a href="#contact" class="btn btn-primary">
-            <i class="ti ti-send"></i> Contact Me
-          </a>
-          <a href="#projects" class="btn btn-outline">
-            <i class="ti ti-eye"></i> View Projects
-          </a>
-        </div>
-
-        <!-- EDIT: Update stats -->
-        <div class="hero-stats">
-          <div>
-            <div class="hero-stat-num">5<span>+</span></div>
-            <div class="hero-stat-label">AI/ML Projects</div>
-          </div>
-          <div>
-            <div class="hero-stat-num">6<span>+</span></div>
-            <div class="hero-stat-label">Certifications</div>
-          </div>
-          <div>
-            <div class="hero-stat-num">2<span>+</span></div>
-            <div class="hero-stat-label">Years Learning</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right: Profile Card -->
-      <div class="hero-card">
-        <div style="position:relative;">
-          <div class="profile-ring"></div>
-          <div class="profile-img-wrap">
-            <!-- EDIT: Replace with your actual profile image path -->
-            <img src="img/2024_11_26_17_56_IMG_5058.JPG" alt="Tharindu Ekanayaka" onerror="this.style.display='none';this.parentElement.innerHTML+='<div style=\'width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:6rem;color:var(--accent);opacity:0.3;\'>👤</div>'" />
-          </div>
-          <div class="profile-badge">
-            <i class="ti ti-brain"></i>
-            <div class="profile-badge-text">
-              <strong>AI/ML Engineer</strong>
-              Colombo, Sri Lanka 🇱🇰
-            </div>
-          </div>
-        </div>
+      <div class="nav-actions">
+        <button class="btn-cmd" id="openCmdBtn" type="button" title="Quick Command Palette (Ctrl+K)">
+          <i class="ti ti-command" aria-hidden="true"></i>
+          <span>Menu</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <a href="cv/my-cv.pdf" download="Tharindu_Ekanayaka_CV.pdf" class="btn-outline-accent">
+          <i class="ti ti-download" aria-hidden="true"></i>
+          <span>Download CV</span>
+        </a>
+        <button class="btn-theme" id="themeToggleBtn" type="button" aria-label="Toggle Dark or Light Theme">
+          <i class="ti ti-moon" id="themeIcon" aria-hidden="true"></i>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <button class="btn-menu" id="mobileMenuBtn" type="button" aria-label="Open Navigation Menu" aria-expanded="false">
+          <i class="ti ti-menu-2" aria-hidden="true"></i>
+        </button>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- ============================================================
-       ABOUT SECTION
-       ============================================================ -->
-  <section id="about" class="section">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-img reveal-left">
-          <div class="about-img-inner">
-            <!-- EDIT: Replace with your actual image path -->
-            <img src="img/2024_11_26_17_56_IMG_5058.JPG" alt="About Tharindu" onerror="this.src='img/2024_11_26_17_56_IMG_5058.JPG'" />
-          </div>
-          <div class="about-accent-box">
-            <div class="num">01</div>
-            <div class="lbl">AI Engineer</div>
-          </div>
-        </div>
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav aria-label="Mobile Navigation">
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#experience" class="nav-link">Experience</a>
+      <a href="#about" class="nav-link">About &amp; Skills</a>
+      <a href="#certifications" class="nav-link">Certifications</a>
+      <a href="#contact" class="nav-link">Contact</a>
+      <a href="https://github.com/tharindudhananjayaekanayaka-hub" target="_blank" rel="noopener noreferrer" class="nav-link">GitHub</a>
+    </nav>
+  </div>
 
-        <div class="about-text reveal">
-          <div class="section-label"><span>Who I Am</span></div>
-          <h2 class="section-title" style="margin-bottom:24px;">Crafting Intelligent<br>Systems</h2>
+  <main id="top">
+    <!-- ==================== HERO STAGE ==================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <canvas id="neural-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
 
-          <!-- EDIT: Update your professional summary -->
-          <p>
-            I'm an AI/ML-focused Software Engineer currently pursuing a BSc (Hons) in
-            Information Technology specialising in Artificial Intelligence at SLIIT.
+      <div class="hero-watermark-wrap" aria-hidden="true">
+        <p class="hero-watermark" id="heroWatermark">PORTFOLIO</p>
+      </div>
+
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="hero-script">Hello, I’m</p>
+          <h1 id="hero-heading" class="hero-name">
+            <span>Tharindu</span>
+            <span>Ekanayaka</span>
+          </h1>
+          <p class="hero-degree">
+            BSc (Hons) in Information Technology Specialising in Artificial Intelligence
           </p>
-          <p>
-            With hands-on experience building and deploying intelligent systems using
-            Python, TensorFlow, PyTorch, and modern agentic frameworks like CrewAI,
-            I specialise in turning complex AI concepts into practical, scalable solutions.
-          </p>
-          <p>
-            From multi-agent research swarms to NLP pipelines and RAG architectures,
-            I'm passionate about leveraging data-driven insights to solve real-world problems —
-            with a strong commitment to continuous learning and innovation.
+          <p class="hero-intro">
+            AI/ML Engineer with hands-on experience in Python, TensorFlow, PyTorch, and Scikit-learn — building Computer Vision (CNNs), Transformer NLP (BERT), Agentic RAG pipelines with LangChain, and full-stack multi-agent LLM applications using CrewAI, LangGraph, FastAPI, and React.
           </p>
 
-          <!-- EDIT: Update your personal details -->
-          <div class="about-details">
-            <div class="about-detail-item">
-              <span class="label">Location</span>
-              <span class="value">Colombo, Sri Lanka</span>
-            </div>
-            <div class="about-detail-item">
-              <span class="label">Email</span>
-              <span class="value"><a href="mailto:tharindudhananjayaekanayaka@gmail.com">tharindudhananjayaekanayaka@gmail.com</a></span>
-            </div>
-            <div class="about-detail-item">
-              <span class="label">Phone</span>
-              <span class="value">+94 751 379 819</span>
-            </div>
-            <div class="about-detail-item">
-              <span class="label">Languages</span>
-              <span class="value">Sinhala · English</span>
-            </div>
-            <div class="about-detail-item">
-              <span class="label">LinkedIn</span>
-              <span class="value"><a href="https://linkedin.com/in/tharindu-d-ekanayaka" target="_blank">tharindu-d-ekanayaka</a></span>
-            </div>
-            <div class="about-detail-item">
-              <span class="label">Status</span>
-              <span class="value" style="color:var(--accent);">● Open to Work</span>
-            </div>
+          <div class="hero-ctas">
+            <a href="#projects" class="btn-solid-accent">
+              <span>View projects</span>
+              <i class="ti ti-arrow-down-right" aria-hidden="true"></i>
+            </a>
+            <a href="cv/my-cv.pdf" download="Tharindu_Ekanayaka_CV.pdf" class="btn-outline-accent">
+              <i class="ti ti-file-download" aria-hidden="true"></i>
+              <span>Download CV</span>
+            </a>
+            <button type="button" class="btn-theme" id="heroAskAiBtn">
+              <i class="ti ti-sparkles" aria-hidden="true"></i>
+              <span>Ask AI Assistant</span>
+            </button>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ============================================================
-       EXPERIENCE SECTION
-       ============================================================ -->
-  <section id="experience" class="section">
-    <div class="container">
-      <div class="section-label"><span>Career</span></div>
-      <h2 class="section-title">Experience &amp;<br>Journey</h2>
-
-      <!-- EDIT: Add/remove timeline items as needed -->
-      <div class="timeline">
-
-        <div class="timeline-item reveal">
-          <div class="timeline-date">2024 – Present</div>
-          <div class="timeline-title">AI/ML Engineer (Student)</div>
-          <div class="timeline-company">SLIIT — Sri Lanka Institute of Information Technology</div>
-          <div class="timeline-desc">
-            Building AI-powered applications as part of the BSc (Hons) in IT specialising
-            in Artificial Intelligence. Developing multi-agent systems, NLP pipelines, RAG
-            architectures, and end-to-end ML solutions using Python, TensorFlow, PyTorch,
-            CrewAI, LangChain, and FastAPI.
-          </div>
-        </div>
-
-        <div class="timeline-item reveal">
-          <div class="timeline-date">Jan 2024 – Apr 2024</div>
-          <div class="timeline-title">English Language Student</div>
-          <div class="timeline-company">British Way English Academy</div>
-          <div class="timeline-desc">
-            Completed intensive English Language Programme to attain professional
-            proficiency for academic and international career opportunities.
-          </div>
-        </div>
-
-        <!-- EDIT: Add professional work experience here when available -->
-        <!-- Example:
-        <div class="timeline-item reveal">
-          <div class="timeline-date">Month Year – Present</div>
-          <div class="timeline-title">Your Job Title</div>
-          <div class="timeline-company">Company Name · Location</div>
-          <div class="timeline-desc">Description of your responsibilities and achievements.</div>
-        </div>
-        -->
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       EDUCATION SECTION
-       ============================================================ -->
-  <section id="education" class="section">
-    <div class="container">
-      <div class="section-label"><span>Academics</span></div>
-      <h2 class="section-title">Education</h2>
-
-      <!-- EDIT: Add/update education cards -->
-      <div class="edu-grid">
-
-        <div class="edu-card reveal">
-          <div class="edu-icon"><i class="ti ti-brain"></i></div>
-          <div class="edu-degree">BSc (Hons) in Information Technology<br>Specialising in Artificial Intelligence</div>
-          <div class="edu-school">SLIIT — Sri Lanka Institute of Information Technology</div>
-          <div class="edu-year">Jul 2024 – 2028</div>
-        </div>
-
-        <div class="edu-card reveal">
-          <div class="edu-icon"><i class="ti ti-language"></i></div>
-          <div class="edu-degree">English Language Programme</div>
-          <div class="edu-school">British Way English Academy</div>
-          <div class="edu-year">Jan 2024 – Apr 2024</div>
-        </div>
-
-        <div class="edu-card reveal">
-          <div class="edu-icon"><i class="ti ti-school"></i></div>
-          <div class="edu-degree">G.C.E. Advanced Level</div>
-          <div class="edu-school">Vidyartha College, Kandy</div>
-          <div class="edu-year">Jun 2020 – Dec 2022</div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       SKILLS SECTION
-       ============================================================ -->
-  <section id="skills" class="section">
-    <div class="container">
-      <div class="section-label"><span>Expertise</span></div>
-      <h2 class="section-title">Technical Skills</h2>
-
-      <!-- EDIT: Update skill categories, names and proficiency percentages -->
-      <div class="skills-grid">
-
-        <!-- AI / ML -->
-        <div class="skill-category reveal">
-          <div class="skill-cat-title"><i class="ti ti-robot"></i> AI &amp; Machine Learning</div>
-          <div class="skill-item">
-            <div class="skill-header"><span>TensorFlow / Keras</span><span>85%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-header"><span>PyTorch</span><span>80%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-header"><span>Scikit-learn</span><span>88%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-header"><span>LLM / RAG / LangChain</span><span>82%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="82"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-header"><span>Multi-Agent (CrewAI)</span><span>80%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
-          </div>
-        </div>
-
-        <!-- Backend & APIs -->
-        <div class="skill-category reveal">
-          <div class="skill-cat-title"><i class="ti ti-server"></i> Backend &amp; APIs</div>
-          <div class="skill-item">
-            <div class="skill-header"><span>Python</span><span>92%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-header"><span>FastAPI</span><span>82%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="82"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-header"><span>Spring Boot / Java</span><span>75%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-header"><span>REST APIs</span><span>85%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-header"><span>SQL (MySQL / PostgreSQL)</span><span>80%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
-          </div>
-        </div>
-
-        <!-- Frontend & Tools -->
-        <div class="skill-category reveal">
-          <div class="skill-cat-title"><i class="ti ti-code"></i> Frontend &amp; Tools</div>
-          <div class="skill-item">
-            <div class="skill-header"><span>React</span><span>75%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-header"><span>HTML / CSS</span><span>82%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="82"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-header"><span>Streamlit</span><span>85%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-header"><span>Git / GitHub</span><span>85%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-header"><span>n8n / Automation</span><span>78%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="78"></div></div>
-          </div>
-        </div>
-
-        <!-- Tech cloud -->
-        <div class="skill-category reveal">
-          <div class="skill-cat-title"><i class="ti ti-stack-2"></i> Tech Stack</div>
-          <div class="tag-cloud">
-            <!-- EDIT: Add/remove technologies as needed -->
-            <span class="tag">Python</span>
-            <span class="tag">TensorFlow</span>
-            <span class="tag">PyTorch</span>
-            <span class="tag">Scikit-learn</span>
-            <span class="tag">Keras</span>
-            <span class="tag">CNN</span>
-            <span class="tag">NLP</span>
-            <span class="tag">RAG</span>
-            <span class="tag">LangChain</span>
-            <span class="tag">LLaMA 3.3</span>
-            <span class="tag">CrewAI</span>
-            <span class="tag">FastAPI</span>
-            <span class="tag">Spring Boot</span>
-            <span class="tag">React</span>
-            <span class="tag">Streamlit</span>
-            <span class="tag">MongoDB</span>
-            <span class="tag">PostgreSQL</span>
-            <span class="tag">Groq Cloud</span>
-            <span class="tag">HuggingFace</span>
-            <span class="tag">n8n</span>
-            <span class="tag">AWS ML</span>
-            <span class="tag">Arduino</span>
-            <span class="tag">Serper API</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       PROJECTS SECTION
-       ============================================================ -->
-  <section id="projects" class="section">
-    <div class="container">
-      <div class="section-label"><span>Portfolio</span></div>
-      <h2 class="section-title">Featured Projects</h2>
-
-      <!-- EDIT: Add/update project cards -->
-      <div class="projects-grid">
-
-        <!-- Project 1 -->
-        <div class="project-card reveal">
-          <div class="project-img">
-            <!-- EDIT: Replace with actual project screenshot -->
-            <img src="img/project-swarm.jpg" alt="Multi-Agent Research Swarm" onerror="this.style.display='none';this.parentElement.querySelector('.project-img-placeholder').style.display='flex'" />
-            <div class="project-img-placeholder" style="display:none;"><i class="ti ti-robot"></i></div>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">Multi-Agent Research Swarm</h3>
-            <p class="project-desc">
-              Automated end-to-end research, fact-checking, and report generation
-              through collaborative AI agents. Integrates Groq Cloud (LLaMA 3.3-70B),
-              Serper API, and Streamlit for real-time data retrieval and structured insights.
-            </p>
-            <div class="project-tags">
-              <span class="tag">Python</span>
-              <span class="tag">CrewAI</span>
-              <span class="tag">Groq Cloud</span>
-              <span class="tag">Serper API</span>
-              <span class="tag">Streamlit</span>
-            </div>
-            <div class="project-links">
-              <!-- EDIT: Update GitHub link -->
-              <a href="https://github.com/tharindu-d" target="_blank" class="project-link">
-                <i class="ti ti-brand-github"></i> GitHub
-              </a>
-              <!-- EDIT: Update live demo link or remove -->
-              <!-- <a href="#" target="_blank" class="project-link primary"><i class="ti ti-external-link"></i> Live Demo</a> -->
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 2 -->
-        <div class="project-card reveal">
-          <div class="project-img">
-            <img src="img/project-linkedin.jpg" alt="LinkedIn AI Agents" onerror="this.style.display='none';this.parentElement.querySelector('.project-img-placeholder').style.display='flex'" />
-            <div class="project-img-placeholder" style="display:none;"><i class="ti ti-brand-linkedin"></i></div>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">LinkedIn AI Agents</h3>
-            <p class="project-desc">
-              Multi-agent system using CrewAI to manage a specialised team of
-              Researcher, Writer, and Artist agents. Features real-time agentic RAG
-              via Serper API with a decoupled FastAPI + React architecture.
-            </p>
-            <div class="project-tags">
-              <span class="tag">Python</span>
-              <span class="tag">CrewAI</span>
-              <span class="tag">FastAPI</span>
-              <span class="tag">React</span>
-              <span class="tag">Serper API</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/tharindu-d" target="_blank" class="project-link">
-                <i class="ti ti-brand-github"></i> GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="project-card reveal">
-          <div class="project-img">
-            <img src="img/project-medication.jpg" alt="Smart Medication Reminder" onerror="this.style.display='none';this.parentElement.querySelector('.project-img-placeholder').style.display='flex'" />
-            <div class="project-img-placeholder" style="display:none;"><i class="ti ti-device-heart-monitor"></i></div>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">Smart Medication Reminder System</h3>
-            <p class="project-desc">
-              IoT-based medication adherence system using Arduino and GSM module for
-              real-time alerts and SMS notifications. Features customizable scheduling,
-              buzzer/LCD alerts, and GSM-based communication.
-            </p>
-            <div class="project-tags">
-              <span class="tag">Arduino</span>
-              <span class="tag">GSM Module</span>
-              <span class="tag">Embedded C/C++</span>
-              <span class="tag">IoT</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/tharindu-d" target="_blank" class="project-link">
-                <i class="ti ti-brand-github"></i> GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 4 -->
-        <div class="project-card reveal">
-          <div class="project-img">
-            <img src="img/project-events.jpg" alt="Web-Based Event Planning System" onerror="this.style.display='none';this.parentElement.querySelector('.project-img-placeholder').style.display='flex'" />
-            <div class="project-img-placeholder" style="display:none;"><i class="ti ti-calendar-event"></i></div>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">Web-Based Event Planning System</h3>
-            <p class="project-desc">
-              Full-stack event planning system with role-based access control,
-              event booking, vendor coordination, financial tracking, and customer
-              management. Built with Java, Spring Boot, Thymeleaf, and MSSQL.
-            </p>
-            <div class="project-tags">
-              <span class="tag">Java</span>
-              <span class="tag">Spring Boot</span>
-              <span class="tag">Thymeleaf</span>
-              <span class="tag">MSSQL</span>
-              <span class="tag">HTML/CSS</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/tharindu-d" target="_blank" class="project-link">
-                <i class="ti ti-brand-github"></i> GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- EDIT: Add more projects here using the same card structure -->
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       CERTIFICATIONS SECTION
-       ============================================================ -->
-  <section id="certifications" class="section" style="background:var(--bg-surface);">
-    <div class="container">
-      <div class="section-label"><span>Credentials</span></div>
-      <h2 class="section-title">Certifications</h2>
-
-      <!-- EDIT: Add/update certifications -->
-      <div class="cert-grid">
-
-        <div class="cert-card reveal">
-          <div class="cert-icon"><i class="ti ti-brand-aws"></i></div>
-          <div>
-            <div class="cert-name">AWS ML Engineer Associate</div>
-            <div class="cert-org">Amazon Web Services</div>
-            <div class="cert-date">Mar 2026</div>
-          </div>
-        </div>
-
-        <div class="cert-card reveal">
-          <div class="cert-icon"><i class="ti ti-certificate"></i></div>
-          <div>
-            <div class="cert-name">AI and ML Certification</div>
-            <div class="cert-org">Skyrek</div>
-            <div class="cert-date">Feb 2026</div>
-          </div>
-        </div>
-
-        <div class="cert-card reveal">
-          <div class="cert-icon"><i class="ti ti-school"></i></div>
-          <div>
-            <div class="cert-name">AI/ML Engineer – Stage 1</div>
-            <div class="cert-org">SLIIT</div>
-            <div class="cert-date">Jan 2026</div>
-          </div>
-        </div>
-
-        <div class="cert-card reveal">
-          <div class="cert-icon"><i class="ti ti-settings-automation"></i></div>
-          <div>
-            <div class="cert-name">n8n: Complete Guide to Automation</div>
-            <div class="cert-org">Analytics Vidhya</div>
-            <div class="cert-date">Dec 2025</div>
-          </div>
-        </div>
-
-        <div class="cert-card reveal">
-          <div class="cert-icon"><i class="ti ti-brand-github"></i></div>
-          <div>
-            <div class="cert-name">Introduction to GitHub</div>
-            <div class="cert-org">Microsoft</div>
-            <div class="cert-date">Nov 2025</div>
-          </div>
-        </div>
-
-        <div class="cert-card reveal">
-          <div class="cert-icon"><i class="ti ti-brand-aws"></i></div>
-          <div>
-            <div class="cert-name">Machine Learning Foundations</div>
-            <div class="cert-org">Amazon Web Services</div>
-            <div class="cert-date">Nov 2025</div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       CONTACT SECTION
-       ============================================================ -->
-  <section id="contact" class="section">
-    <div class="container">
-      <div class="section-label"><span>Get In Touch</span></div>
-      <h2 class="section-title">Let's Work<br>Together</h2>
-
-      <div class="contact-grid">
-        <!-- Info -->
-        <div class="contact-info reveal-left">
-          <p class="contact-info-desc">
-            I'm currently open to new opportunities — whether it's a full-time role,
-            freelance project, or collaboration. Feel free to reach out!
+          <p class="hero-tagline">
+            Turning neural models &amp; multi-agent workflows into deployed products people can rely on.
           </p>
 
-          <!-- EDIT: Update contact details -->
-          <div class="contact-item">
-            <div class="contact-item-icon"><i class="ti ti-mail"></i></div>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>AI/ML Engineer Intern @ SLT Digital Lab &middot; Open to AI collaborations</span>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-row">
+              <span class="metric-num" data-count="6">06</span>
+              <span class="metric-label">AI/ML, Multi-Agent &amp; Software Engineering projects shipped</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-num" data-count="6">06</span>
+              <span class="metric-label">Industry certifications (AWS, Microsoft, SLIIT, Skyrek, Analytics Vidhya)</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-num">SLT</span>
+              <span class="metric-label">AI/ML Engineer Intern &mdash; Computer Vision, BERT NLP &amp; RAG Pipelines</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-portrait-col">
+          <div class="hero-portrait-frame">
+            <img
+              src="img/tharindu-profile.jpg"
+              alt="Tharindu Dhananjaya Ekanayaka — AI/ML Engineer"
+              class="hero-portrait-img"
+              loading="eager"
+            />
+            <div class="hero-portrait-vignette" aria-hidden="true"></div>
+            <div class="portrait-badge">
+              <i class="ti ti-cpu" aria-hidden="true"></i>
+              <span>SLIIT AI SPECIALISATION &middot; COLOMBO, LK</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SELECTED PROJECTS ==================== -->
+    <section id="projects" class="section-pad">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2 class="section-title">Selected Projects</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-index">01 / WORK</span>
+        </div>
+
+        <!-- Flagship Project Card -->
+        <article class="flagship-card reveal">
+          <div class="pill-row">
+            <span class="tag-box">Flagship Project</span>
+            <span class="tag-box">Multi-Agent Architecture</span>
+            <span class="tag-box is-neutral">LangGraph &middot; Full-Stack</span>
+          </div>
+          <h3 class="flagship-title">EventCraft AI</h3>
+          <p class="flagship-desc">
+            A multi-agent AI event management platform combining enterprise ASP.NET Core backend services, PostgreSQL persistence, cross-platform Flutter &amp; React interfaces, and LangGraph-orchestrated workflows for budget-aware vendor optimization and event planning.
+          </p>
+
+          <div class="flagship-highlights">
+            <div class="highlight-item">
+              <strong>Agentic Orchestration</strong>
+              <span>LangGraph stateful workflows coordinating vendor matching &amp; scheduling</span>
+            </div>
+            <div class="highlight-item">
+              <strong>Budget Optimization</strong>
+              <span>Resource optimization concepts tailored to customer constraints &amp; scope</span>
+            </div>
+            <div class="highlight-item">
+              <strong>Cross-Platform Stack</strong>
+              <span>ASP.NET Core &amp; PostgreSQL core serving both React web and Flutter mobile</span>
+            </div>
+          </div>
+
+          <div class="tech-strip">
+            <span class="tech-chip">ASP.NET Core</span>
+            <span class="tech-chip">C#</span>
+            <span class="tech-chip">PostgreSQL</span>
+            <span class="tech-chip">LangGraph</span>
+            <span class="tech-chip">Flutter</span>
+            <span class="tech-chip">React</span>
+          </div>
+
+          <div class="card-actions">
+            <button type="button" class="btn-solid-accent case-study-trigger" data-project="eventcraft">
+              <span>Read Case Study</span>
+              <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
+            </button>
+            <a href="https://github.com/tharindudhananjayaekanayaka-hub" target="_blank" rel="noopener noreferrer" class="btn-outline-accent">
+              <i class="ti ti-brand-github" aria-hidden="true"></i>
+              <span>GitHub Profile</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 3 Featured Grid Cards -->
+        <div class="featured-grid">
+          <article class="project-card reveal">
+            <span class="card-cat">Multi-Agent GenAI</span>
+            <h3 class="card-title">Multi-Agent Research Swarm</h3>
+            <p class="card-desc">
+              CrewAI multi-agent system automating end-to-end web research, cross-source fact-checking, and structured report synthesis powered by ultra-fast Groq Cloud LLaMA 3.3-70B inference.
+            </p>
+            <p class="card-meta">Python &middot; CrewAI &middot; Groq LLaMA 3.3-70B &middot; Serper &middot; Streamlit</p>
+            <button type="button" class="card-link-btn case-study-trigger" data-project="swarm">
+              <span>Inspect Architecture</span>
+              <i class="ti ti-arrow-right" aria-hidden="true"></i>
+            </button>
+          </article>
+
+          <article class="project-card reveal">
+            <span class="card-cat">Real-Time Agentic RAG</span>
+            <h3 class="card-title">LinkedIn AI Agents</h3>
+            <p class="card-desc">
+              Specialized Researcher, Writer, and Artist agent team orchestrated via CrewAI and grounded with Serper API live search over the past 7 days of tech news to eliminate hallucinations.
+            </p>
+            <p class="card-meta">Python &middot; CrewAI &middot; FastAPI &middot; React &middot; Serper API</p>
+            <button type="button" class="card-link-btn case-study-trigger" data-project="linkedin">
+              <span>Inspect Architecture</span>
+              <i class="ti ti-arrow-right" aria-hidden="true"></i>
+            </button>
+          </article>
+
+          <article class="project-card reveal">
+            <span class="card-cat">IoT &amp; Embedded Systems</span>
+            <h3 class="card-title">Smart Medication Reminder</h3>
+            <p class="card-desc">
+              Cost-effective Arduino and GSM hardware solution built in a 4-member team delivering customizable dosing schedules, buzzer/LCD alerts, and automated SMS notifications.
+            </p>
+            <p class="card-meta">Arduino &middot; GSM Module &middot; Embedded C/C++ &middot; Hardware</p>
+            <button type="button" class="card-link-btn case-study-trigger" data-project="medication">
+              <span>Inspect Architecture</span>
+              <i class="ti ti-arrow-right" aria-hidden="true"></i>
+            </button>
+          </article>
+        </div>
+
+        <!-- Filterable All Projects Archive -->
+        <div class="archive-head reveal">
+          <h3 class="archive-title">All Projects Archive</h3>
+          <div class="filter-group" role="radiogroup" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn" role="radio" aria-checked="true" data-filter="all">All (6)</button>
+            <button type="button" class="filter-btn" role="radio" aria-checked="false" data-filter="ai">AI / Agents</button>
+            <button type="button" class="filter-btn" role="radio" aria-checked="false" data-filter="fullstack">Full-Stack</button>
+            <button type="button" class="filter-btn" role="radio" aria-checked="false" data-filter="mobile">Mobile</button>
+            <button type="button" class="filter-btn" role="radio" aria-checked="false" data-filter="iot">IoT / Hardware</button>
+          </div>
+        </div>
+
+        <div class="archive-list" id="archiveList">
+          <article class="archive-item" data-categories="ai fullstack mobile">
             <div>
-              <div class="contact-item-label">Email</div>
-              <div class="contact-item-value">
-                <a href="mailto:tharindudhananjayaekanayaka@gmail.com">tharindudhananjayaekanayaka@gmail.com</a>
+              <div class="archive-item-top">
+                <h4>EventCraft AI — Multi-Agent Event Platform</h4>
+                <span class="archive-item-type">AI &middot; Full-Stack</span>
+              </div>
+              <p>ASP.NET Core, C#, PostgreSQL, LangGraph, Flutter &amp; React platform for budget-aware vendor recommendations.</p>
+            </div>
+            <button type="button" class="card-link-btn case-study-trigger" data-project="eventcraft">Read case study &rarr;</button>
+          </article>
+
+          <article class="archive-item" data-categories="ai">
+            <div>
+              <div class="archive-item-top">
+                <h4>Multi-Agent Research Swarm</h4>
+                <span class="archive-item-type">AI / Agents</span>
+              </div>
+              <p>Automated research, fact-checking, and report generation with CrewAI, Groq LLaMA 3.3-70B, Serper API, and Streamlit.</p>
+            </div>
+            <button type="button" class="card-link-btn case-study-trigger" data-project="swarm">Read case study &rarr;</button>
+          </article>
+
+          <article class="archive-item" data-categories="ai fullstack">
+            <div>
+              <div class="archive-item-top">
+                <h4>LinkedIn AI Agents</h4>
+                <span class="archive-item-type">Agentic RAG &middot; Full-Stack</span>
+              </div>
+              <p>Decoupled FastAPI + React multi-agent content pipeline grounded in 7-day real-time web news via Serper API.</p>
+            </div>
+            <button type="button" class="card-link-btn case-study-trigger" data-project="linkedin">Read case study &rarr;</button>
+          </article>
+
+          <article class="archive-item" data-categories="iot">
+            <div>
+              <div class="archive-item-top">
+                <h4>Smart Medication Reminder System</h4>
+                <span class="archive-item-type">IoT &middot; Embedded</span>
+              </div>
+              <p>Arduino &amp; GSM module adherence device with real-time SMS alerts, LCD display, and buzzer scheduling.</p>
+            </div>
+            <button type="button" class="card-link-btn case-study-trigger" data-project="medication">Read case study &rarr;</button>
+          </article>
+
+          <article class="archive-item" data-categories="mobile fullstack">
+            <div>
+              <div class="archive-item-top">
+                <h4>uniSync — Campus Collaboration Mobile App</h4>
+                <span class="archive-item-type">Mobile &middot; MERN</span>
+              </div>
+              <p>Cross-platform React Native + Node/Express/MongoDB app featuring a Student Portfolio Module and RESTful APIs.</p>
+            </div>
+            <button type="button" class="card-link-btn case-study-trigger" data-project="unisync">Read case study &rarr;</button>
+          </article>
+
+          <article class="archive-item" data-categories="fullstack">
+            <div>
+              <div class="archive-item-top">
+                <h4>Web-Based Event Planning System</h4>
+                <span class="archive-item-type">Full-Stack &middot; Java</span>
+              </div>
+              <p>Team-built Java, Thymeleaf &amp; MSSQL system with role-based access control, vendor coordination, and financial tracking.</p>
+            </div>
+            <button type="button" class="card-link-btn case-study-trigger" data-project="eventweb">Read case study &rarr;</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WORK EXPERIENCE ==================== -->
+    <section id="experience" class="section-pad">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2 class="section-title">Work Experience</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-index">02 / CAREER</span>
+        </div>
+
+        <div class="exp-grid">
+          <article class="exp-card reveal">
+            <div class="exp-stripe" aria-hidden="true"></div>
+            <div class="exp-body">
+              <div class="exp-top">
+                <h3 class="exp-role">AI/ML Engineer Intern</h3>
+                <span class="exp-date">Jul 2026 &ndash; Dec 2026</span>
+              </div>
+              <p class="exp-org">Sri Lanka Telecom (SLT) Digital Lab &middot; Colombo, Sri Lanka</p>
+              <ul class="exp-bullets">
+                <li>Developing and optimizing Computer Vision models (CNNs) for image-based tasks across data preprocessing, training, and evaluation.</li>
+                <li>Building NLP solutions using Transformer models such as BERT for text analysis and language understanding.</li>
+                <li>Designing Retrieval-Augmented Generation (RAG) pipelines with LangChain and vector databases to ground LLM responses in domain data.</li>
+                <li>Collaborating with the Digital Lab team to take AI/ML prototypes from experimentation to deployment.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-card reveal">
+            <div class="exp-stripe" aria-hidden="true"></div>
+            <div class="exp-body">
+              <div class="exp-top">
+                <h3 class="exp-role">IT Support Assistant / Technical Helper</h3>
+                <span class="exp-date">May 2024 &ndash; Oct 2024</span>
+              </div>
+              <p class="exp-org">Election Commission of Sri Lanka</p>
+              <ul class="exp-bullets">
+                <li>Configured and maintained office systems and networks, troubleshooting hardware, software, and network issues during critical operational periods.</li>
+                <li>Verified data entry and securely maintained local databases to guarantee data integrity and accuracy.</li>
+                <li>Collaborated with technical teams to resolve software faults and maximize system uptime for administrative workflows.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT: EDUCATION, SKILLS & HOW I BUILD ==================== -->
+    <section id="about" class="section-pad">
+      <div class="shell">
+        <div class="about-split">
+          <!-- Left: Education & Technical Stack -->
+          <div class="reveal">
+            <div class="section-head">
+              <h2 class="section-title">Education &amp; Skills</h2>
+              <span class="section-rule" aria-hidden="true"></span>
+            </div>
+
+            <p class="about-lead">
+              I am an AI specialisation undergraduate at SLIIT and AI/ML Engineer focused on bridging deep learning research, multi-agent LLM orchestration, and scalable backend &amp; client applications.
+            </p>
+
+            <h3 class="subhead">Education</h3>
+            <ol class="edu-list">
+              <li class="edu-item">
+                <div class="edu-rail" aria-hidden="true"><span class="edu-dot"></span></div>
+                <div>
+                  <div class="edu-title">BSc (Hons) in Information Technology Specialising in Artificial Intelligence</div>
+                  <div class="edu-meta">Jul 2024 &ndash; 2028 &middot; Sri Lanka Institute of Information Technology (SLIIT)</div>
+                </div>
+              </li>
+              <li class="edu-item">
+                <div class="edu-rail" aria-hidden="true"><span class="edu-dot"></span></div>
+                <div>
+                  <div class="edu-title">G.C.E. Advanced Level</div>
+                  <div class="edu-meta">Jun 2020 &ndash; Dec 2022 &middot; Vidyartha College, Kandy</div>
+                </div>
+              </li>
+              <li class="edu-item">
+                <div class="edu-rail" aria-hidden="true"><span class="edu-dot"></span></div>
+                <div>
+                  <div class="edu-title">English Language Programme</div>
+                  <div class="edu-meta">Jan 2024 &ndash; Apr 2024 &middot; British Way English Academy</div>
+                </div>
+              </li>
+            </ol>
+
+            <h3 class="subhead">Technical Stack</h3>
+            <div class="skills-groups">
+              <div class="skill-group">
+                <h4>Programming</h4>
+                <div class="skill-chips">
+                  <span class="skill-chip">Python</span>
+                  <span class="skill-chip">Java</span>
+                  <span class="skill-chip">SQL</span>
+                  <span class="skill-chip">C#</span>
+                  <span class="skill-chip">Embedded C/C++</span>
+                  <span class="skill-chip">JavaScript</span>
+                </div>
+              </div>
+
+              <div class="skill-group">
+                <h4>ML / Deep Learning &amp; Vision</h4>
+                <div class="skill-chips">
+                  <span class="skill-chip">TensorFlow</span>
+                  <span class="skill-chip">PyTorch</span>
+                  <span class="skill-chip">Scikit-learn</span>
+                  <span class="skill-chip">Keras</span>
+                  <span class="skill-chip">CNNs</span>
+                  <span class="skill-chip">NumPy</span>
+                  <span class="skill-chip">Pandas</span>
+                </div>
+              </div>
+
+              <div class="skill-group">
+                <h4>NLP, GenAI &amp; Multi-Agent Systems</h4>
+                <div class="skill-chips">
+                  <span class="skill-chip">LangChain</span>
+                  <span class="skill-chip">RAG Pipelines</span>
+                  <span class="skill-chip">CrewAI</span>
+                  <span class="skill-chip">LangGraph</span>
+                  <span class="skill-chip">BERT</span>
+                  <span class="skill-chip">LLaMA 3.3-70B (Groq)</span>
+                  <span class="skill-chip">Prompt Engineering</span>
+                </div>
+              </div>
+
+              <div class="skill-group">
+                <h4>Backend, Frontend &amp; Mobile</h4>
+                <div class="skill-chips">
+                  <span class="skill-chip">FastAPI</span>
+                  <span class="skill-chip">ASP.NET Core</span>
+                  <span class="skill-chip">EF Core</span>
+                  <span class="skill-chip">Spring Boot</span>
+                  <span class="skill-chip">Node.js</span>
+                  <span class="skill-chip">Express.js</span>
+                  <span class="skill-chip">React</span>
+                  <span class="skill-chip">Flutter</span>
+                  <span class="skill-chip">React Native</span>
+                  <span class="skill-chip">Streamlit</span>
+                  <span class="skill-chip">Thymeleaf</span>
+                </div>
+              </div>
+
+              <div class="skill-group">
+                <h4>Databases, Cloud &amp; Tooling</h4>
+                <div class="skill-chips">
+                  <span class="skill-chip">PostgreSQL</span>
+                  <span class="skill-chip">MySQL</span>
+                  <span class="skill-chip">MongoDB</span>
+                  <span class="skill-chip">MSSQL</span>
+                  <span class="skill-chip">Vector Databases</span>
+                  <span class="skill-chip">AWS</span>
+                  <span class="skill-chip">Hugging Face Hub</span>
+                  <span class="skill-chip">n8n</span>
+                  <span class="skill-chip">Git &amp; GitHub</span>
+                  <span class="skill-chip">Serper API</span>
+                  <span class="skill-chip">Postman</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="contact-item">
-            <div class="contact-item-icon"><i class="ti ti-phone"></i></div>
-            <div>
-              <div class="contact-item-label">Phone</div>
-              <div class="contact-item-value">+94 751 379 819</div>
+          <!-- Right: How I Build Scroll-Animated Pipeline -->
+          <div class="reveal" id="buildSection">
+            <div class="section-head">
+              <h2 class="section-title">How I Build</h2>
+              <span class="section-rule" aria-hidden="true"></span>
             </div>
-          </div>
 
-          <div class="contact-item">
-            <div class="contact-item-icon"><i class="ti ti-map-pin"></i></div>
-            <div>
-              <div class="contact-item-label">Location</div>
-              <div class="contact-item-value">Colombo, Sri Lanka</div>
+            <div class="build-pipeline">
+              <div class="build-track" aria-hidden="true">
+                <div class="build-fill" id="buildFill"></div>
+              </div>
+
+              <div class="build-step">
+                <span class="build-num">01</span>
+                <div>
+                  <h3>Data &amp; Corpus Engineering</h3>
+                  <p>Collecting, preprocessing, and indexing structured datasets and domain documents into clean vector embeddings for reliable downstream training and retrieval.</p>
+                </div>
+              </div>
+
+              <div class="build-step">
+                <span class="build-num">02</span>
+                <div>
+                  <h3>Model &amp; Transformer Tuning</h3>
+                  <p>Training and evaluating CNNs for Computer Vision and fine-tuning BERT / Transformer models in PyTorch, TensorFlow, and Scikit-learn.</p>
+                </div>
+              </div>
+
+              <div class="build-step">
+                <span class="build-num">03</span>
+                <div>
+                  <h3>Grounded Agentic RAG</h3>
+                  <p>Orchestrating CrewAI and LangGraph multi-agent teams with LangChain, vector stores, and live Serper search so outputs stay accurate and verifiable.</p>
+                </div>
+              </div>
+
+              <div class="build-step">
+                <span class="build-num">04</span>
+                <div>
+                  <h3>High-Speed API Layer</h3>
+                  <p>Exposing inference and business logic cleanly through FastAPI, ASP.NET Core, Spring Boot, or Node/Express backed by PostgreSQL and MongoDB.</p>
+                </div>
+              </div>
+
+              <div class="build-step">
+                <span class="build-num">05</span>
+                <div>
+                  <h3>Cross-Platform Delivery</h3>
+                  <p>Shipping responsive React web apps, Flutter &amp; React Native mobile interfaces, and Streamlit dashboards ready for real-world users.</p>
+                </div>
+              </div>
             </div>
-          </div>
-
-          <!-- EDIT: Update social links -->
-          <div class="socials">
-            <a href="https://linkedin.com/in/tharindu-d-ekanayaka" target="_blank" class="social-btn" aria-label="LinkedIn">
-              <i class="ti ti-brand-linkedin"></i>
-            </a>
-            <a href="https://github.com/tharindu-d" target="_blank" class="social-btn" aria-label="GitHub">
-              <i class="ti ti-brand-github"></i>
-            </a>
-            <a href="mailto:tharindudhananjayaekanayaka@gmail.com" class="social-btn" aria-label="Email">
-              <i class="ti ti-mail"></i>
-            </a>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Form -->
-        <div class="contact-form reveal">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="contact-name">Name</label>
-              <input type="text" id="contact-name" placeholder="Your name" />
+    <!-- ==================== CERTIFICATIONS & BEYOND ==================== -->
+    <section id="certifications" class="section-pad">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2 class="section-title">Certifications &amp; Focus</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-index">03 / CREDENTIALS</span>
+        </div>
+
+        <div class="cert-grid">
+          <article class="cert-card reveal">
+            <div>
+              <div class="cert-issuer">Amazon Web Services</div>
+              <h3 class="cert-name">AWS ML Engineer Associate Curriculum Overview</h3>
             </div>
-            <div class="form-group">
-              <label for="contact-email">Email</label>
-              <input type="email" id="contact-email" placeholder="your@email.com" />
+            <div class="cert-date">Issued Mar 2026</div>
+          </article>
+
+          <article class="cert-card reveal">
+            <div>
+              <div class="cert-issuer">Skyrek</div>
+              <h3 class="cert-name">AI and ML Certification</h3>
+            </div>
+            <div class="cert-date">Issued Feb 2026</div>
+          </article>
+
+          <article class="cert-card reveal">
+            <div>
+              <div class="cert-issuer">SLIIT</div>
+              <h3 class="cert-name">AI/ML Engineer &ndash; Stage 1</h3>
+            </div>
+            <div class="cert-date">Issued Jan 2026</div>
+          </article>
+
+          <article class="cert-card reveal">
+            <div>
+              <div class="cert-issuer">Analytics Vidhya</div>
+              <h3 class="cert-name">n8n: A Complete Guide to the Automation Tool</h3>
+            </div>
+            <div class="cert-date">Issued Dec 2025</div>
+          </article>
+
+          <article class="cert-card reveal">
+            <div>
+              <div class="cert-issuer">Microsoft</div>
+              <h3 class="cert-name">Introduction to GitHub</h3>
+            </div>
+            <div class="cert-date">Issued Nov 2025</div>
+          </article>
+
+          <article class="cert-card reveal">
+            <div>
+              <div class="cert-issuer">Amazon Web Services</div>
+              <h3 class="cert-name">Machine Learning Foundations Training Badge</h3>
+            </div>
+            <div class="cert-date">Issued Nov 2025</div>
+          </article>
+        </div>
+
+        <div class="beyond-strip reveal">
+          <div class="beyond-box">
+            <i class="ti ti-language" aria-hidden="true"></i>
+            <div>
+              <h4>Languages</h4>
+              <p>Sinhala (Native) &middot; English (Professional)</p>
             </div>
           </div>
-          <div class="form-group">
-            <label for="contact-subject">Subject</label>
-            <input type="text" id="contact-subject" placeholder="What's this about?" />
+          <div class="beyond-box">
+            <i class="ti ti-brain" aria-hidden="true"></i>
+            <div>
+              <h4>Research &amp; Engineering Interests</h4>
+              <p>AI systems engineering, deep learning research, LLM fine-tuning &amp; deployment, intelligent automation, and IoT.</p>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="contact-message">Message</label>
-            <textarea id="contact-message" placeholder="Your message here…"></textarea>
-          </div>
-          <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="handleFormSubmit()">
-            <i class="ti ti-send"></i> Send Message
-          </button>
-          <div id="form-message"></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============================================================
-       FOOTER
-       ============================================================ -->
-  <footer>
-    <div class="container footer-inner">
-      <!-- EDIT: Update logo/name -->
-      <div class="footer-logo">T<span>.</span>Ekanayaka</div>
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact" class="section-pad">
+      <div class="shell">
+        <div class="contact-grid">
+          <div class="reveal">
+            <h2 class="contact-heading">Let’s Work Together</h2>
+            <p class="contact-sub">
+              Open to AI/ML engineering collaborations, multi-agent &amp; RAG system builds, research projects, and software engineering opportunities.
+            </p>
 
-      <!-- EDIT: Update copyright year -->
-      <div class="footer-copy">© 2025 Tharindu Dhananjaya Ekanayaka. All rights reserved.</div>
+            <div class="contact-list">
+              <div class="contact-item">
+                <div class="contact-item-left">
+                  <i class="ti ti-mail" aria-hidden="true"></i>
+                  <a href="mailto:tharindudhananjayaekanayaka@gmail.com">tharindudhananjayaekanayaka@gmail.com</a>
+                </div>
+                <button type="button" class="copy-btn" data-copy="tharindudhananjayaekanayaka@gmail.com">Copy</button>
+              </div>
 
-      <div class="footer-socials">
-        <a href="https://linkedin.com/in/tharindu-d-ekanayaka" target="_blank" aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a>
-        <a href="https://github.com/tharindu-d" target="_blank" aria-label="GitHub"><i class="ti ti-brand-github"></i></a>
-        <a href="mailto:tharindudhananjayaekanayaka@gmail.com" aria-label="Email"><i class="ti ti-mail"></i></a>
+              <div class="contact-item">
+                <div class="contact-item-left">
+                  <i class="ti ti-phone" aria-hidden="true"></i>
+                  <a href="tel:+94751379819">+94 75 137 9819</a>
+                </div>
+                <button type="button" class="copy-btn" data-copy="+94751379819">Copy</button>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item-left">
+                  <i class="ti ti-brand-linkedin" aria-hidden="true"></i>
+                  <a href="https://linkedin.com/in/tharindu-d-ekanayaka" target="_blank" rel="noopener noreferrer">
+                    linkedin.com/in/tharindu-d-ekanayaka
+                  </a>
+                </div>
+                <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item-left">
+                  <i class="ti ti-brand-github" aria-hidden="true"></i>
+                  <a href="https://github.com/tharindudhananjayaekanayaka-hub" target="_blank" rel="noopener noreferrer">
+                    github.com/tharindudhananjayaekanayaka-hub
+                  </a>
+                </div>
+                <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item-left">
+                  <i class="ti ti-map-pin" aria-hidden="true"></i>
+                  <span>Colombo / Kandy, Sri Lanka</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm">
+            <div class="form-field">
+              <label for="contactName">Name</label>
+              <input id="contactName" name="name" type="text" placeholder="Your name or organization" required />
+            </div>
+            <div class="form-field">
+              <label for="contactEmail">Email</label>
+              <input id="contactEmail" name="email" type="email" placeholder="you@company.com" required />
+            </div>
+            <div class="form-field">
+              <label for="contactMsg">Message</label>
+              <textarea id="contactMsg" name="message" rows="4" placeholder="Tell me about your AI/ML project, role, or idea..." required></textarea>
+            </div>
+            <button type="submit" class="btn-solid-accent">
+              <span>Send Message</span>
+              <i class="ti ti-send" aria-hidden="true"></i>
+            </button>
+            <p class="form-note">Opens your email client pre-filled and copies the message to clipboard as a backup.</p>
+          </form>
+        </div>
       </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-links">
+        <a href="mailto:tharindudhananjayaekanayaka@gmail.com">tharindudhananjayaekanayaka@gmail.com</a>
+        <a href="https://linkedin.com/in/tharindu-d-ekanayaka" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/tharindudhananjayaekanayaka-hub" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="cv/my-cv.pdf" download="Tharindu_Ekanayaka_CV.pdf">Download CV</a>
+      </div>
+      <p>&copy; 2026 Tharindu Dhananjaya Ekanayaka &middot; AI/ML Engineer</p>
     </div>
   </footer>
 
-  <!-- Scroll to top -->
-  <button id="scroll-top" aria-label="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-    <i class="ti ti-arrow-up"></i>
+  <!-- Bottom-Left Live Focus Pill -->
+  <aside class="telemetry-pill" aria-label="Current AI Focus">
+    <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span><strong>Focus:</strong> <em>RAG &middot; Multi-Agent LLMs</em></span>
+  </aside>
+
+  <!-- Bottom-Right Interactive AI Assistant ("Ask THARINDU_ai") -->
+  <button class="ai-fab" id="aiFabBtn" type="button" aria-expanded="false" aria-controls="aiDrawer">
+    <i class="ti ti-sparkles" aria-hidden="true"></i>
+    <span>Ask THARINDU_ai</span>
   </button>
 
-  <!-- ============================================================
-       JAVASCRIPT
-       ============================================================ -->
-  <script>
-    /* ============================================================
-       THEME TOGGLE
-       ============================================================ */
-    const html = document.documentElement;
-    const themeToggle = document.getElementById('theme-toggle');
-    const themeIcon = document.getElementById('theme-icon');
+  <section class="ai-drawer" id="aiDrawer" aria-label="Tharindu AI Portfolio Assistant">
+    <div class="ai-drawer-head">
+      <div class="ai-drawer-title">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>THARINDU_ai // CV Grounded</span>
+      </div>
+      <button class="ai-close" id="aiCloseBtn" type="button" aria-label="Close AI Assistant">&times;</button>
+    </div>
 
-    // Default: respect system preference
-    function getSystemTheme() {
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
+    <div class="ai-messages" id="aiMessages">
+      <div class="ai-msg is-bot">
+        Hi! I’m Tharindu’s interactive CV assistant. Ask me about his SLT Digital Lab internship, EventCraft AI, multi-agent RAG stack, certifications, or how to reach him.
+      </div>
+    </div>
 
-    let currentTheme = localStorage.getItem('theme') || getSystemTheme();
-    applyTheme(currentTheme);
+    <div class="ai-prompts">
+      <button type="button" class="ai-prompt-chip" data-q="What is Tharindu doing at SLT Digital Lab?">SLT Internship</button>
+      <button type="button" class="ai-prompt-chip" data-q="Tell me about EventCraft AI and his multi-agent projects.">AI Projects</button>
+      <button type="button" class="ai-prompt-chip" data-q="What is his GenAI and ML tech stack?">Tech Stack</button>
+      <button type="button" class="ai-prompt-chip" data-q="What certifications does he hold?">Certifications</button>
+    </div>
 
-    function applyTheme(theme) {
-      html.setAttribute('data-theme', theme);
-      themeIcon.className = theme === 'dark' ? 'ti ti-sun' : 'ti ti-moon';
-      localStorage.setItem('theme', theme);
-      currentTheme = theme;
-    }
+    <form class="ai-input-row" id="aiForm">
+      <input type="text" id="aiInput" placeholder="Ask about skills, projects, CV..." autocomplete="off" />
+      <button type="submit" aria-label="Send question"><i class="ti ti-arrow-up" aria-hidden="true"></i></button>
+    </form>
+  </section>
 
-    themeToggle.addEventListener('click', () => {
-      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
-    });
+  <!-- Project Case Study Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Close Case Study">&times;</button>
+      <p class="modal-kicker" id="modalKicker"></p>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p id="modalSummary" style="color: var(--muted);"></p>
 
-    /* ============================================================
-       HAMBURGER / MOBILE NAV
-       ============================================================ */
-    const hamburger = document.getElementById('hamburger');
-    const mobileNav = document.getElementById('mobile-nav');
+      <div class="modal-section-label">System Architecture Flow</div>
+      <div class="arch-flow" id="modalArch"></div>
 
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('open');
-      mobileNav.classList.toggle('open');
-      document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
-    });
+      <div class="modal-section-label">Key Engineering Contributions</div>
+      <ul class="exp-bullets" id="modalBullets"></ul>
 
-    // Close mobile nav on link click
-    mobileNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('open');
-        mobileNav.classList.remove('open');
-        document.body.style.overflow = '';
-      });
-    });
+      <div class="modal-section-label">Technologies</div>
+      <div class="tech-strip" id="modalTech"></div>
+    </div>
+  </div>
 
-    /* ============================================================
-       ACTIVE NAV LINK ON SCROLL
-       ============================================================ */
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a');
+  <!-- Quick Command Palette (Ctrl+K) -->
+  <div class="modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-panel">
+      <input type="text" class="cmd-input" id="cmdInput" placeholder="Type a command or section (e.g. projects, cv, theme, ai)..." />
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
 
-    function updateActiveLink() {
-      let current = '';
-      sections.forEach(sec => {
-        if (window.scrollY >= sec.offsetTop - 120) {
-          current = sec.id;
-        }
-      });
-      navLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
-      });
-    }
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    window.addEventListener('scroll', updateActiveLink, { passive: true });
-
-    /* ============================================================
-       SCROLL TO TOP BUTTON
-       ============================================================ */
-    const scrollTopBtn = document.getElementById('scroll-top');
-    window.addEventListener('scroll', () => {
-      scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
-    }, { passive: true });
-
-    /* ============================================================
-       TYPING ANIMATION
-       ============================================================ */
-    // EDIT: Add/remove roles from this array
-    const roles = [
-      'AI/ML Engineer',
-      'Agentic AI Developer',
-      'Python Developer',
-      'Full-Stack Engineer',
-      'Deep Learning Enthusiast',
-    ];
-
-    let roleIdx = 0, charIdx = 0, isDeleting = false;
-    const typedEl = document.getElementById('typed-text');
-
-    function type() {
-      const currentRole = roles[roleIdx];
-      if (isDeleting) {
-        typedEl.textContent = currentRole.substring(0, charIdx--);
-      } else {
-        typedEl.textContent = currentRole.substring(0, charIdx++);
-      }
-
-      let delay = isDeleting ? 55 : 100;
-
-      if (!isDeleting && charIdx === currentRole.length + 1) {
-        delay = 2000; isDeleting = true;
-      } else if (isDeleting && charIdx < 0) {
-        isDeleting = false;
-        roleIdx = (roleIdx + 1) % roles.length;
-        charIdx = 0;
-        delay = 400;
-      }
-      setTimeout(type, delay);
-    }
-    type();
-
-    /* ============================================================
-       SCROLL REVEAL ANIMATION (IntersectionObserver)
-       ============================================================ */
-    const revealEls = document.querySelectorAll('.reveal, .reveal-left');
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          // Stagger children reveals
-          setTimeout(() => {
-            entry.target.classList.add('visible');
-          }, 80);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    revealEls.forEach(el => observer.observe(el));
-
-    /* ============================================================
-       SKILL BAR ANIMATION (triggered on scroll)
-       ============================================================ */
-    const skillBars = document.querySelectorAll('.skill-fill');
-
-    const skillObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const width = entry.target.getAttribute('data-width');
-          entry.target.style.width = width + '%';
-          skillObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.3 });
-
-    skillBars.forEach(bar => skillObserver.observe(bar));
-
-    /* ============================================================
-       CONTACT FORM HANDLER
-       ============================================================ */
-    function handleFormSubmit() {
-      const name = document.getElementById('contact-name').value.trim();
-      const email = document.getElementById('contact-email').value.trim();
-      const subject = document.getElementById('contact-subject').value.trim();
-      const message = document.getElementById('contact-message').value.trim();
-      const msgEl = document.getElementById('form-message');
-
-      if (!name || !email || !message) {
-        msgEl.style.color = '#ff6b6b';
-        msgEl.textContent = '⚠️ Please fill in all required fields.';
-        return;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        msgEl.style.color = '#ff6b6b';
-        msgEl.textContent = '⚠️ Please enter a valid email address.';
-        return;
-      }
-
-      // EDIT: Replace this with your actual form submission logic (e.g., EmailJS, Formspree)
-      // Example with Formspree: fetch('https://formspree.io/f/YOUR_ID', {...})
-      msgEl.style.color = 'var(--accent)';
-      msgEl.textContent = '✓ Message sent! I\'ll get back to you soon.';
-
-      // Clear fields
-      ['contact-name','contact-email','contact-subject','contact-message']
-        .forEach(id => { document.getElementById(id).value = ''; });
-
-      setTimeout(() => { msgEl.textContent = ''; }, 5000);
-    }
-
-    /* ============================================================
-       SMOOTH SCROLL (for older browser fallback)
-       ============================================================ */
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-    });
-
-    /* ============================================================
-       STAGGER REVEAL FOR GRID CHILDREN
-       ============================================================ */
-    // Adds delay to children within grids for staggered effect
-    document.querySelectorAll('.projects-grid, .edu-grid, .cert-grid, .skills-grid').forEach(grid => {
-      Array.from(grid.children).forEach((child, i) => {
-        child.style.transitionDelay = (i * 0.08) + 's';
-      });
-    });
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
